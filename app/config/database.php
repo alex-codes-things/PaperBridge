@@ -2,11 +2,15 @@
 
 function getDB(): PDO
 {
-    $host = getenv("DB_HOST") ?: "db";
-    $port = getenv("DB_PORT") ?: "5432";
-    $dbname = getenv("DB_NAME") ?: "paperbridge";
-    $user = getenv("DB_USER") ?: "paperbridge_user";
-    $password = getenv("DB_PASSWORD") ?: "paperbridge_pass";
+    $host = getenv("DB_HOST");
+    $port = getenv("DB_PORT");
+    $dbname = getenv("DB_NAME");
+    $user = getenv("DB_USER");
+    $password = getenv("DB_PASSWORD");
+
+    if (!$host || !$port || !$dbname || !$user || !$password) {
+        die("Database environment variables are not configured.");
+    }
 
     $dsn = "pgsql:host={$host};port={$port};dbname={$dbname}";
 
