@@ -1,0 +1,98 @@
+# Environment variables and secrets
+
+.env
+.env.*
+!.env.example
+
+# Composer / PHP dependencies
+
+vendor/
+composer.lock
+
+# Node dependencies, if added later
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs
+
+*.log
+logs/
+app/logs/
+public/logs/
+
+# Cache / temporary files
+
+cache/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# Uploaded user files / private documents
+
+uploads/
+public/uploads/
+storage/
+private/
+documents/
+generated/
+exports/
+
+# Database files and dumps
+
+*.sql.gz
+*.dump
+*.backup
+*.sqlite
+*.db
+database/
+db-data/
+postgres-data/
+
+# Docker local data
+
+docker-data/
+.docker/
+
+# Keep Docker setup files tracked
+
+!docker-compose.yml
+!docker/
+!docker/php/
+!docker/php/Dockerfile
+
+# Keep SQL setup tracked
+
+!sql/
+!sql/init.sql
+
+# DBeaver local files
+
+.dbeaver/
+*.dbeaver-data-sources.xml
+
+# IDE / editor folders
+
+.vscode/
+.idea/
+
+# Operating system files
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# PHPUnit / testing
+
+.phpunit.result.cache
+coverage/
+
+# Build output, if added later
+
+dist/
+build/

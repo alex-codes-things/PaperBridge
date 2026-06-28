@@ -1,0 +1,361 @@
+/* ---------- Reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563EB;
+    --primary-dark: #1D4ED8;
+    --primary-soft: #EFF6FF;
+
+    --bg-main: #F8FAFC;
+    --bg-card: #FFFFFF;
+
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+
+    --border: #E2E8F0;
+    --input-border: #CBD5E1;
+
+    --shadow: 0 22px 55px rgba(15, 23, 42, 0.12);
+    --radius: 24px;
+}
+
+/* ---------- Page ---------- */
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.08), transparent 32%),
+        var(--bg-main);
+
+    color: var(--text-main);
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 28px 18px;
+}
+
+/* ---------- Main Title ---------- */
+body > #title {
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+/* ---------- Center Card ---------- */
+#center-card {
+    width: 100%;
+    max-width: 460px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    padding: 34px 32px;
+
+    animation: cardEntrance 0.45s ease both;
+}
+
+/* ---------- Headings ---------- */
+#subtitle {
+    color: var(--text-main);
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+#info {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+    max-width: 350px;
+    margin: 0 auto 26px auto;
+}
+
+/* ---------- Form ---------- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+label {
+    color: var(--text-main);
+    font-size: 0.88rem;
+    font-weight: 750;
+    margin-top: 4px;
+}
+
+/* ---------- Input Boxes ---------- */
+#fname-box,
+#email-box,
+#password-box,
+#re-password-box {
+    width: 100%;
+    min-height: 52px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--input-border);
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+#fname-box:hover,
+#email-box:hover,
+#password-box:hover,
+#re-password-box:hover {
+    border-color: #93C5FD;
+}
+
+#fname-box:focus-within,
+#email-box:focus-within,
+#password-box:focus-within,
+#re-password-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.13);
+    transform: translateY(-2px);
+}
+
+/* ---------- Icons ---------- */
+#fname-img,
+#email-img,
+#password-img,
+#re-password-img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#password-value-img,
+#re-password-value-img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    opacity: 0.85;
+}
+
+/* ---------- Inputs ---------- */
+input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: var(--text-main);
+    font-size: 0.96rem;
+    font-family: inherit;
+    font-weight: 500;
+}
+
+input::placeholder {
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+/* ---------- Password Buttons ---------- */
+#password-value-btn,
+#re-password-value-btn {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+#password-value-btn:hover,
+#re-password-value-btn:hover {
+    background: #F1F5F9;
+    transform: scale(1.08);
+}
+
+#password-value-btn:active,
+#re-password-value-btn:active {
+    transform: scale(0.95);
+}
+
+/* ---------- Submit Button ---------- */
+#submit-btn {
+    width: 100%;
+    min-height: 52px;
+
+    margin-top: 18px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: var(--primary);
+    color: #FFFFFF;
+
+    font-size: 1rem;
+    font-weight: 850;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.25);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(37, 99, 235, 0.32);
+}
+
+#submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
+}
+
+/* ---------- Redirect ---------- */
+#redirect {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 18px;
+}
+
+#redirect a {
+    color: var(--primary);
+    font-weight: 850;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#redirect a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ---------- Animations ---------- */
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- Tablet / Mobile ---------- */
+@media (max-width: 520px) {
+    body {
+        justify-content: flex-start;
+        padding: 24px 14px;
+    }
+
+    body > #title {
+        font-size: 1.75rem;
+        margin-bottom: 18px;
+    }
+
+    #center-card {
+        max-width: 100%;
+        padding: 28px 20px;
+        border-radius: 22px;
+    }
+
+    #subtitle {
+        font-size: 1.55rem;
+    }
+
+    #info {
+        font-size: 0.9rem;
+        margin-bottom: 22px;
+    }
+
+    #fname-box,
+    #email-box,
+    #password-box,
+    #re-password-box {
+        min-height: 50px;
+    }
+
+    input {
+        font-size: 0.93rem;
+    }
+}
+
+/* ---------- Very Short Screens ---------- */
+@media (max-height: 690px) and (min-width: 700px) {
+    body {
+        padding: 18px;
+    }
+
+    body > #title {
+        font-size: 1.75rem;
+        margin-bottom: 14px;
+    }
+
+    #center-card {
+        padding: 28px 30px;
+    }
+
+    #info {
+        margin-bottom: 20px;
+    }
+
+    #submit-btn {
+        margin-top: 14px;
+    }
+
+    #redirect {
+        margin-top: 14px;
+    }
+}
